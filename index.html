@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Half Saree & Dhoti Ceremony - Babitha & Hemanth</title>
+    <style>
+        /* Imported Poppins for main text and Great Vibes for the cursive names/accents */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+        body {
+            background-color: #e9ecef;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Locks the screen from scrolling initially */
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- Envelope / Intro Overlay --- */
+        .envelope-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d63384 0%, #b8256a 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.2s;
+        }
+
+        /* Class added via JavaScript to slide the envelope up */
+        .envelope-overlay.open {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .tap-text {
+            font-family: 'Great Vibes', cursive;
+            color: #fff;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.7; transform: scale(0.98); }
+        }
+
+        .wax-seal {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #f9df9f, #d4af37);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4), inset 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #b8256a;
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            cursor: pointer;
+            border: 3px solid rgba(255,255,255,0.4);
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .wax-seal:active {
+            transform: scale(0.9);
+        }
+
+        /* --- Scroll Animation Classes (Appear from shadow) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Main Content Container --- */
+        .mobile-container {
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        /* Top Header */
+        .header {
+            text-align: center;
+            padding: 80px 20px 30px;
+            background-image: radial-gradient(circle, transparent 20%, #fff0f5 20%, #fff0f5 80%, transparent 80%, transparent);
+        }
+
+        .header h2 {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .header h1 {
+            font-size: 26px; 
+            color: #d63384;
+            margin: 0 0 5px 0;
+            line-height: 1.3;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .header .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px; 
+            color: #05711e; 
+            margin: 0;
+            font-weight: normal;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+        }
+
+        /* Save the Date Section */
+        .date-section {
+            background: #ffffff;
+            margin: 0 20px 20px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.08);
+            border: 1px solid rgba(214, 51, 132, 0.2);
+        }
+
+        .date-section h3 {
+            color: #d63384;
+            font-size: 20px;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .date-section .actual-date {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .date-section .time {
+            color: #666;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        /* Venue & Map Section */
+        .venue-section {
+            margin: 0 20px 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .venue-section h3 {
+            color: #333;
+            font-size: 18px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .venue-section p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: 600;
+        }
+
+        .map-wrapper {
+            margin-top: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .map-btn {
+            display: inline-block;
+            background-color: #05711e;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(5, 113, 30, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s;
+        }
+
+        .map-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer / Hosts */
+        .footer {
+            background: #d63384;
+            color: white;
+            text-align: center;
+            padding: 40px 20px 50px;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+        }
+
+        .footer h4 {
+            font-size: 18px;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer p {
+            font-size: 13px;
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .footer .contact {
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body class="locked">
+
+    <!-- Intro Envelope Overlay -->
+    <div id="envelopeOverlay" class="envelope-overlay">
+        <div class="tap-text">Tap to Reveal</div>
+        <!-- The button acting as the wax seal -->
+        <div class="wax-seal" onclick="openInvitation()">B&H</div>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div class="mobile-container">
+        
+        <!-- Header Section -->
+        <div class="header reveal">
+            <h2>Join us for the</h2>
+            <h1>Half Saree & Dhoti Ceremony</h1>
+            <div class="names">of Babitha & Hemanth</div>
+        </div>
+
+        <!-- Date Section -->
+        <div class="date-section reveal">
+            <h3>Save the Date</h3>
+            <div class="actual-date">May 6, 2026</div>
+            <div class="time">Wednesday • 10:45 AM Onwards</div>
+        </div>
+
+        <!-- Venue & Map Section -->
+        <div class="venue-section reveal">
+            <h3>Venue</h3>
+            <p>
+                <strong class="highlight">'H' Convention Hall</strong><br>
+                Hayath Building,<br>
+                Opp. Sangeetha Super Market,<br>
+                Near Andhra Muslim College,<br>
+                Ponnur Road, Guntur
+            </p>
+            <p><strong class="highlight">Lunch:</strong> 12:00 PM</p>
+
+            <!-- Embedded Map View -->
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Hyatt+House,+Eid+Gah,+Gandhi+Nagar,+Guntur,+Andhra+Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Get Directions Button -->
+            <a href="https://www.google.com/maps/dir//Hyatt+House,+Eid+Gah,+Gandhi+Nagar,+Guntur,+Andhra+Pradesh+522003/@16.2793433,80.4585618,157m/data=!3m1!1e3!4m16!1m7!3m6!1s0x3a4a0ad3dbfa65f9:0x83ba00d95dbdc63b!2sHyatt+House!8m2!3d16.2789401!4d80.4584418!16s%2Fg%2F11f04mn9x_!4m7!1m0!1m5!1m1!1s0x3a4a0ad3dbfa65f9:0x83ba00d95dbdc63b!2m2!1d80.4584417!2d16.2789398?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-btn">
+                📍 Get Directions
+            </a>
+        </div>
+
+        <!-- Footer / Hosts Section -->
+        <div class="footer reveal">
+            <h4>With Best Compliments From</h4>
+            <p><strong>Srungarapati Veeraaiah</strong><br>(Loco Pilot, Guntur, SC. Rly.)</p>
+            <p>& Smt. Madhavi</p>
+            <p>Vijayashanthi Nagar, Suddapalli Donka, Guntur</p>
+            <div class="contact">
+                📞 77027 71918 | 82477 44307
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to handle opening animation and scroll reveals -->
+    <script>
+        function openInvitation() {
+            const overlay = document.getElementById('envelopeOverlay');
+            
+            // Slide up the overlay
+            overlay.classList.add('open');
+            
+            // Unlock the scrolling on the body
+            document.body.classList.remove('locked');
+            
+            // Manually trigger the top element to reveal right away
+            setTimeout(() => {
+                triggerVisibleReveals();
+            }, 600);
+        }
+
+        // Setup the intersection observer for elements appearing from the shadow
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15 // Triggers when 15% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once it has revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+        });
+
+        // Helper function just in case the observer misses the initial viewport load
+        function triggerVisibleReveals() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(reveal => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
