@@ -101,7 +101,7 @@
             transform: translateY(0);
         }
 
-        /* --- Main Content Container (Animated Gradient) --- */
+        /* --- Main Content Container --- */
         .mobile-container {
             width: 100%;
             max-width: 420px;
@@ -168,13 +168,13 @@
 
         /* Photo Wrapper specific styles */
         .photo-wrapper {
-            padding: 10px; /* Thinner padding so the photo fills the glass card */
+            padding: 10px; 
         }
 
         .main-photo {
             width: 100%;
             height: auto;
-            border-radius: 16px; /* Matches the inner curves nicely */
+            border-radius: 16px; 
             display: block;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -268,11 +268,21 @@
 
         .footer h4 {
             font-size: 18px;
-            margin: 0 0 18px 0;
+            margin: 0 0 25px 0;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #fff;
+        }
+
+        /* Highlighted Parents Names */
+        .parent-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #f9df9f; /* Bright golden color */
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
         }
 
         .footer p {
@@ -283,7 +293,7 @@
         }
 
         .footer .contact {
-            margin-top: 20px;
+            margin-top: 25px;
             font-weight: 600;
             font-size: 15px;
             background: rgba(255,255,255,0.15);
@@ -312,9 +322,9 @@
             <div class="names">of Babitha & Hemanth</div>
         </div>
 
-        <!-- NEW: Beautifully Framed Photo Section -->
+        <!-- Framed Photo Section -->
         <div class="glass-card photo-wrapper reveal">
-            <img src="photo.JPG" alt="Babitha and Hemanth" class="main-photo">
+            <img src="photo.png" alt="Babitha and Hemanth" class="main-photo">
         </div>
 
         <!-- Date Section (Glass Card) -->
@@ -356,10 +366,16 @@
 
         <!-- Footer / Hosts Section -->
         <div class="footer reveal">
-            <h4>With Best Compliments From</h4>
-            <p><strong>Srungarapati Veerayya</strong><br>(Loco Pilot, Guntur, SC. Rly.)</p>
-            <p>& Smt. Madhavi</p>
-            <p>Vijayashanthi Nagar, Suddapalli Donka, Guntur</p>
+            <h4>Cordially Invited By,</h4>
+            
+            <div class="parent-names">Srungarapati Veeraiah</div>
+            <p style="margin-top: 2px; font-size: 12px; opacity: 0.8;">(Loco Pilot, Guntur, SC. Rly.)</p>
+            
+            <p style="margin: 10px 0; font-style: italic;">&</p>
+            
+            <div class="parent-names">Smt. Madhavi</div>
+            
+            <p style="margin-top: 20px;">Vijayashanthi Nagar, Suddapalli Donka, Guntur</p>
             <div class="contact">
                 📞 77027 71918 | 82477 44307
             </div>
