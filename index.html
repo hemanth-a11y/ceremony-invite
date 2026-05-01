@@ -169,6 +169,7 @@
         /* Photo Wrapper specific styles */
         .photo-wrapper {
             padding: 10px; 
+            margin-bottom: 10px; /* Reduced to make room for arrow */
         }
 
         .main-photo {
@@ -177,6 +178,37 @@
             border-radius: 16px; 
             display: block;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* NEW: Scroll Down Arrow CSS */
+        .scroll-indicator {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: floatAndShake 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 32px;
+            height: 32px;
+            stroke: #d63384; 
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0px 2px 3px rgba(214, 51, 132, 0.3));
+        }
+
+        /* Bounces down and does a quick wiggle shake! */
+        @keyframes floatAndShake {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(10px); } 
+            40% { transform: translateY(0); }
+            60% { transform: translateY(10px); } 
+            80% { transform: translateY(0) rotate(0deg); }
+            85% { transform: translateY(0) rotate(-15deg); } /* Shake left */
+            90% { transform: translateY(0) rotate(15deg); }  /* Shake right */
+            95% { transform: translateY(0) rotate(-15deg); } /* Shake left */
+            100% { transform: translateY(0) rotate(0deg); }
         }
 
         .glass-card h3 {
@@ -327,6 +359,13 @@
             <img src="photo.JPG" alt="Babitha and Hemanth" class="main-photo">
         </div>
 
+        <!-- NEW: Animated Scroll Arrow -->
+        <div class="scroll-indicator reveal">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+
         <!-- Date Section (Glass Card) -->
         <div class="glass-card date-section reveal">
             <h3>Save the Date</h3>
@@ -366,9 +405,9 @@
 
         <!-- Footer / Hosts Section -->
         <div class="footer reveal">
-            <h4>Cordially Invited By,</h4>
+            </h4> Cordially Invited By,</h4>
             
-            <div class="parent-names">Srungarapati Veeraiah</div>
+            <div class="parent-names">Srungarapati Veeraiah/div>
             <p style="margin-top: 2px; font-size: 12px; opacity: 0.8;">(Loco Pilot, Guntur, SC. Rly.)</p>
             
             <p style="margin: 10px 0; font-style: italic;">&</p>
