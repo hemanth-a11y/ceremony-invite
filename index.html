@@ -9,7 +9,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,600;1,400&display=swap');
 
         body {
-            background-color: #e9ecef;
+            background-color: #fdf2f6; 
             margin: 0;
             font-family: 'Poppins', sans-serif;
             display: flex;
@@ -39,7 +39,6 @@
             transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.2s;
         }
 
-        /* Class added via JavaScript to slide the envelope up */
         .envelope-overlay.open {
             transform: translateY(-100%);
             opacity: 0;
@@ -50,23 +49,22 @@
             font-family: 'Great Vibes', cursive;
             color: #fff;
             font-size: 36px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-            animation: pulse 2s infinite;
+            animation: floatText 3s ease-in-out infinite;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.7; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1.02); }
-            100% { opacity: 0.7; transform: scale(0.98); }
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
+        /* Upgraded Wax Seal with Glow */
         .wax-seal {
             width: 100px;
             height: 100px;
             background: radial-gradient(circle, #f9df9f, #d4af37);
             border-radius: 50%;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.4), inset 0 0 10px rgba(0,0,0,0.1);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -77,17 +75,25 @@
             border: 3px solid rgba(255,255,255,0.4);
             transition: transform 0.2s;
             user-select: none;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), inset 0 0 15px rgba(0,0,0,0.15);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(0,0,0,0.15); }
+            50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.8), inset 0 0 15px rgba(0,0,0,0.15); }
+            100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(0,0,0,0.15); }
         }
 
         .wax-seal:active {
             transform: scale(0.9);
         }
 
-        /* --- Scroll Animation Classes (Appear from shadow) --- */
+        /* --- Scroll Animation Classes --- */
         .reveal {
             opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.8s ease-out;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
         .reveal.active {
@@ -95,28 +101,35 @@
             transform: translateY(0);
         }
 
-        /* --- Main Content Container --- */
+        /* --- Main Content Container (Animated Gradient) --- */
         .mobile-container {
             width: 100%;
             max-width: 420px;
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            background: linear-gradient(-45deg, #ffffff, #fff0f5, #ffe4e1, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
             min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.15);
             position: relative;
+            box-shadow: 0 0 30px rgba(214, 51, 132, 0.1); 
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         /* Top Header */
         .header {
             text-align: center;
-            padding: 80px 20px 30px;
-            background-image: radial-gradient(circle, transparent 20%, #fff0f5 20%, #fff0f5 80%, transparent 80%, transparent);
+            padding: 80px 20px 20px;
         }
 
         .header h2 {
             font-size: 14px;
             color: #666;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             margin-bottom: 15px;
             font-weight: 400;
         }
@@ -128,29 +141,45 @@
             line-height: 1.3;
             font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .header .names {
             font-family: 'Great Vibes', cursive;
-            font-size: 48px; 
+            font-size: 52px; 
             color: #05711e; 
             margin: 0;
             font-weight: normal;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
         }
 
-        /* Save the Date Section */
-        .date-section {
-            background: #ffffff;
-            margin: 0 20px 20px;
+        /* --- GLASSMORPHISM CARDS --- */
+        .glass-card {
+            margin: 0 20px 25px;
             padding: 30px 20px;
-            border-radius: 20px;
+            border-radius: 24px;
             text-align: center;
-            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.08);
-            border: 1px solid rgba(214, 51, 132, 0.2);
+            background: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px 0 rgba(214, 51, 132, 0.12); 
         }
 
-        .date-section h3 {
+        /* Photo Wrapper specific styles */
+        .photo-wrapper {
+            padding: 10px; /* Thinner padding so the photo fills the glass card */
+        }
+
+        .main-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 16px; /* Matches the inner curves nicely */
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .glass-card h3 {
             color: #d63384;
             font-size: 20px;
             margin: 0 0 15px 0;
@@ -160,40 +189,30 @@
         }
 
         .date-section .actual-date {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 600;
-            color: #333;
+            color: #222;
             margin: 10px 0;
+            letter-spacing: -0.5px;
         }
 
         .date-section .time {
-            color: #666;
+            color: #555;
             font-size: 15px;
             margin-top: 5px;
+            font-weight: 400;
         }
 
-        /* Venue & Map Section */
-        .venue-section {
-            margin: 0 20px 30px;
-            padding: 25px;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-
+        /* Venue Details */
         .venue-section h3 {
             color: #333;
             font-size: 18px;
-            margin-top: 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .venue-section p {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.6;
+            color: #444;
+            font-size: 14.5px;
+            line-height: 1.7;
             margin-bottom: 15px;
         }
 
@@ -204,9 +223,10 @@
 
         .map-wrapper {
             margin-top: 15px;
-            border-radius: 15px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #fff;
         }
 
         .map-btn {
@@ -214,50 +234,62 @@
             background-color: #05711e;
             color: white;
             text-decoration: none;
-            padding: 12px 25px;
-            border-radius: 25px;
+            padding: 14px 28px;
+            border-radius: 30px;
             font-weight: 600;
             font-size: 14px;
-            margin-top: 15px;
-            box-shadow: 0 4px 10px rgba(5, 113, 30, 0.3);
+            margin-top: 20px;
+            box-shadow: 0 6px 15px rgba(5, 113, 30, 0.3);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: transform 0.2s;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 113, 30, 0.4);
         }
 
         .map-btn:active {
-            transform: scale(0.98);
+            transform: translateY(1px);
         }
 
         /* Footer / Hosts */
         .footer {
-            background: #d63384;
+            background: linear-gradient(135deg, #d63384 0%, #b8256a 100%);
             color: white;
             text-align: center;
-            padding: 40px 20px 50px;
-            border-top-left-radius: 30px;
-            border-top-right-radius: 30px;
-            box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+            padding: 45px 20px 50px;
+            border-top-left-radius: 35px;
+            border-top-right-radius: 35px;
+            box-shadow: 0 -10px 25px rgba(214, 51, 132, 0.15);
+            margin-top: 20px;
         }
 
         .footer h4 {
             font-size: 18px;
-            margin: 0 0 15px 0;
+            margin: 0 0 18px 0;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            color: #fff;
         }
 
         .footer p {
-            font-size: 13px;
-            margin: 5px 0;
-            opacity: 0.9;
+            font-size: 13.5px;
+            margin: 6px 0;
+            opacity: 0.95;
+            line-height: 1.5;
         }
 
         .footer .contact {
-            margin-top: 15px;
+            margin-top: 20px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
         }
 
     </style>
@@ -267,7 +299,6 @@
     <!-- Intro Envelope Overlay -->
     <div id="envelopeOverlay" class="envelope-overlay">
         <div class="tap-text">Tap to Reveal</div>
-        <!-- The button acting as the wax seal -->
         <div class="wax-seal" onclick="openInvitation()">B&H</div>
     </div>
 
@@ -278,18 +309,23 @@
         <div class="header reveal">
             <h2>Join us for the</h2>
             <h1>Half Saree & Dhoti Ceremony</h1>
-            <div class="names"> Babitha & Hemanth</div>
+            <div class="names">of Babitha & Hemanth</div>
         </div>
 
-        <!-- Date Section -->
-        <div class="date-section reveal">
+        <!-- NEW: Beautifully Framed Photo Section -->
+        <div class="glass-card photo-wrapper reveal">
+            <img src="photo.jpg" alt="Babitha and Hemanth" class="main-photo">
+        </div>
+
+        <!-- Date Section (Glass Card) -->
+        <div class="glass-card date-section reveal">
             <h3>Save the Date</h3>
             <div class="actual-date">May 6, 2026</div>
             <div class="time">Wednesday • 10:45 AM Onwards</div>
         </div>
 
-        <!-- Venue & Map Section -->
-        <div class="venue-section reveal">
+        <!-- Venue & Map Section (Glass Card) -->
+        <div class="glass-card venue-section reveal">
             <h3>Venue</h3>
             <p>
                 <strong class="highlight">'H' Convention Hall</strong><br>
@@ -321,7 +357,7 @@
         <!-- Footer / Hosts Section -->
         <div class="footer reveal">
             <h4>With Best Compliments From</h4>
-            <p><strong>Srungarapati Veeraaiah</strong><br>(Loco Pilot, Guntur, SC. Rly.)</p>
+            <p><strong>Srungarapati Veerayya</strong><br>(Loco Pilot, Guntur, SC. Rly.)</p>
             <p>& Smt. Madhavi</p>
             <p>Vijayashanthi Nagar, Suddapalli Donka, Guntur</p>
             <div class="contact">
@@ -334,33 +370,25 @@
     <script>
         function openInvitation() {
             const overlay = document.getElementById('envelopeOverlay');
-            
-            // Slide up the overlay
             overlay.classList.add('open');
-            
-            // Unlock the scrolling on the body
             document.body.classList.remove('locked');
             
-            // Manually trigger the top element to reveal right away
             setTimeout(() => {
                 triggerVisibleReveals();
             }, 600);
         }
 
-        // Setup the intersection observer for elements appearing from the shadow
         document.addEventListener("DOMContentLoaded", function() {
             const observerOptions = {
                 root: null,
                 rootMargin: "0px",
-                threshold: 0.15 // Triggers when 15% of the element is visible
+                threshold: 0.15
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
-                        // Optional: stop observing once it has revealed
-                        // observer.unobserve(entry.target); 
                     }
                 });
             }, observerOptions);
@@ -371,7 +399,6 @@
             });
         });
 
-        // Helper function just in case the observer misses the initial viewport load
         function triggerVisibleReveals() {
             const reveals = document.querySelectorAll('.reveal');
             const windowHeight = window.innerHeight;
